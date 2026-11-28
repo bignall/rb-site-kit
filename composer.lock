@@ -4,21 +4,15 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e88bac8a9dc06a7e9c5e3b46929e9c4f",
+    "content-hash": "ef834ac9941dee7c8d708c401ab31ff1",
     "packages": [
         {
             "name": "bignall/wp-foundation",
-            "version": "0.1.6",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/bignall/wp-foundation.git",
-                "reference": "585c9eacb91f43fec84aba8f6d9c296bbed3ba99"
-            },
+            "version": "0.1.7",
             "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/bignall/wp-foundation/zipball/585c9eacb91f43fec84aba8f6d9c296bbed3ba99",
-                "reference": "585c9eacb91f43fec84aba8f6d9c296bbed3ba99",
-                "shasum": ""
+                "type": "path",
+                "url": "../wp-foundation",
+                "reference": "5115d8eaf9dfb73dc09ebf24d8c300ed55723275"
             },
             "require": {
                 "php": ">=8.1"
@@ -39,7 +33,31 @@
                     "Bignall\\WPFoundation\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "Bignall\\WPFoundation\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "@test:unit"
+                ],
+                "test:unit": [
+                    "phpunit --testsuite unit"
+                ],
+                "test:integration": [
+                    "phpunit -c phpunit-integration.xml.dist"
+                ],
+                "lint": [
+                    "phpcs"
+                ],
+                "lint:fix": [
+                    "phpcbf"
+                ],
+                "analyse": [
+                    "phpstan analyse --memory-limit=1G"
+                ]
+            },
             "license": [
                 "GPL-2.0-or-later"
             ],
@@ -61,11 +79,10 @@
                 "uninstall",
                 "wordpress"
             ],
-            "support": {
-                "issues": "https://github.com/bignall/wp-foundation/issues",
-                "source": "https://github.com/bignall/wp-foundation/tree/0.1.6"
-            },
-            "time": "2026-11-28T19:28:25+00:00"
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
         }
     ],
     "packages-dev": [

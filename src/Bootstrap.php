@@ -19,6 +19,8 @@ final class Bootstrap {
 		return Plugin::create( $file, self::PREFIX )
 			->requires( php: '8.1', wp: '6.4' )
 			->settings( Settings::store() )
+			->cron( Social\Poster::job()->checkHook(), 'hourly' )
+			->options( array( Social\Poster::LOG => array() ) )
 			->deactivationSurvey()
 			->deleteDataOnUninstall( static fn (): bool => (bool) Settings::get( 'remove_data' ) )
 			->onReady( static fn ( Plugin $plugin ) => App::boot( $plugin ) );

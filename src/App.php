@@ -21,6 +21,7 @@ final class App {
 		Support::init();
 		Legal\LegalPages::init();
 		Blocks::init();
+		Social\Poster::init();
 		add_action( 'init', array( self::class, 'registerStyles' ) );
 		if ( is_admin() ) {
 			// The page's labels are translated, so build it at init, not at plugins_loaded.

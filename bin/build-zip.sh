@@ -14,6 +14,11 @@ mkdir -p "$DEST" "$OUT"
 cp -r "$ROOT"/{$SLUG.php,readme.txt,composer.json,composer.lock,src,assets} "$DEST/"
 
 cd "$DEST"
+# While composer.json points at a local ../wp-foundation checkout (between Foundation releases),
+# the build runs in a temp folder, so point it at the real path.
+if grep -q '"\.\./wp-foundation"' composer.json && [ -d "$ROOT/../wp-foundation" ]; then
+	sed -i.bak "s#\"\.\./wp-foundation\"#\"$(cd "$ROOT/../wp-foundation" && pwd)\"#" composer.json composer.lock && rm -f composer.json.bak composer.lock.bak
+fi
 # Full install runs Strauss (a dev dependency), which writes vendor-prefixed/.
 composer install --no-interaction --no-progress --quiet
 # Rebuild the autoloader for runtime code only, then drop everything else in vendor/.

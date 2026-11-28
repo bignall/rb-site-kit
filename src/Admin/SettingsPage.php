@@ -23,6 +23,7 @@ final class SettingsPage {
 
 	public static function init( Plugin $plugin ): void {
 		$plugin->settingsPage( self::page() );
+		SocialTab::init();
 	}
 
 	public static function url( string $tab = '' ): string {
@@ -35,8 +36,14 @@ final class SettingsPage {
 			->tab( 'rbsk-sharing', __( 'Sharing', 'rb-site-kit' ), array( self::class, 'sharingRows' ), __( 'Share links', 'rb-site-kit' ) )
 			->tab( 'rbsk-support', __( 'Support', 'rb-site-kit' ), array( self::class, 'supportRows' ), __( 'Support my work', 'rb-site-kit' ) )
 			->tab( 'rbsk-legal', __( 'Legal', 'rb-site-kit' ), array( self::class, 'legalRows' ), __( 'Legal pages', 'rb-site-kit' ) )
+			->tab( 'rbsk-social', __( 'Social posting', 'rb-site-kit' ), array( SocialTab::class, 'rows' ), __( 'Automatic social posts', 'rb-site-kit' ) )
 			->tab( 'rbsk-general', __( 'General', 'rb-site-kit' ), array( self::class, 'generalRows' ) )
-			->after( array( self::class, 'legalForm' ) );
+			->after(
+				static function (): void {
+					self::legalForm();
+					SocialTab::form();
+				}
+			);
 	}
 
 	/**

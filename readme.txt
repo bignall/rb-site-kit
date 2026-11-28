@@ -4,15 +4,16 @@ Tags: share buttons, social sharing, support, privacy policy, footer links
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.3
+Stable tag: 0.2.0
 License: GPLv2 or later
 
-Share links, a "Support my work" box, and draft legal pages with footer links.
+Share links, automatic social posts, a "Support my work" box, and draft legal pages with footer links.
 
 == Description ==
 
 * **Share links** after posts (or any post type): Facebook, X, Bluesky, Threads, LinkedIn, Pinterest, WhatsApp, Reddit and email, plus Copy link and the phone's own share sheet. Plain links: no scripts from the networks and no tracking. Use [rbsk_share] or the "Share links" block in templates.
 * **Share tags** (Open Graph and X cards) so shared links show the title, excerpt and featured image. Skipped when an SEO plugin writes its own.
+* **Automatic social posts**: share new posts and items when they're published, and one post or reviewed Where to Buy item each day from a rotation that doesn't repeat for a set number of days. Posts straight to Bluesky (app password, with a link card) and Mastodon (access token), and to a signed webhook for Zapier, Make or n8n (Facebook, Instagram, LinkedIn, Pinterest, X). Item posts use their reviewed social posts, link to the item's page and carry your disclosure. A preview of the next daily post, Check buttons that post nothing, and a log. Off until you turn it on.
 * **Support my work**: a box with up to eight support options (name, amount, link, icon), a link to your support page and a small note. Options without a link show "Link coming soon". Add it after posts, or with [rbsk_support], [rbsk_support compact="1"], [rbsk_support_link] or the "Support box" block.
 * **Legal pages**: makes starting drafts of a Privacy Policy, Terms of Use, Affiliate Disclosure and Accessibility Statement from a few details (who runs the site, mailing list service, analytics, payment services, affiliate programs). Existing pages are used, never changed. They are plain-language starting points, not legal advice.
 * **Footer links** to the published legal pages and your support page: [rbsk_legal_links] or [rbsk_legal_links items="1" link_class="your-link-class"] inside your own footer list, or the "Legal links" block, or a setting that prints them at the bottom of every page.
@@ -20,7 +21,15 @@ Share links, a "Support my work" box, and draft legal pages with footer links.
 
 Settings → Site Kit.
 
+== External services ==
+
+Automatic social posts are off until you turn them on. Then, for each post shared, RB Site Kit sends the post's title, excerpt or social text, hashtags, link and featured image to the networks you set up: Bluesky (https://bsky.social or your own server; terms https://bsky.social/about/support/tos, privacy https://bsky.social/about/support/privacy-policy), your Mastodon server, and your webhook address. Nothing else is sent anywhere.
+
 == Changelog ==
+
+= 0.2.0 =
+* Automatic social posts (Settings → Site Kit → Social posting): on publish and daily, to Bluesky, Mastodon and a signed webhook, with a preview, connection checks and a log. Where to Buy items are posted only when their social posts are reviewed (Where to Buy 0.12.0+).
+* Built on WP Foundation 0.1.7 (DailyJob, Webhook, Rotation).
 
 = 0.1.3 =
 * Privacy Policy draft only mentions comments when visitors can leave them.
