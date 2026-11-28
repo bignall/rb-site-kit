@@ -1,0 +1,146 @@
+/*
+ * RB Site Kit. Uses Automatic.css variables when the theme has them.
+ * Restyle with --rbsk-accent, --rbsk-bg, --rbsk-border and --rbsk-radius on :root.
+ */
+.rbsk-support,
+.rbsk-legal,
+.rbsk-share {
+	--rbsk-accent: var(--primary, #1e1e1e);
+	--rbsk-bg: var(--base-ultra-light, #f6f7f7);
+	--rbsk-border: color-mix(in srgb, currentColor 18%, transparent);
+	--rbsk-radius: var(--radius-m, 12px);
+}
+
+/* Share links: follow the site's main colour. */
+.rbsk-share {
+	--wpf-share-accent: var(--rbsk-accent);
+	--wpf-share-tip-bg: var(--rbsk-accent);
+}
+
+/* Support box. */
+.rbsk-support {
+	margin-block: var(--space-l, 2rem);
+	padding: var(--space-m, 1.5rem);
+	border: 1px solid var(--rbsk-border);
+	border-radius: var(--rbsk-radius);
+	background: var(--rbsk-bg);
+}
+.rbsk-support--compact {
+	padding: 0;
+	border: 0;
+	background: none;
+}
+.rbsk-support .rbsk-support__heading {
+	margin: 0 0 0.4em;
+	font-size: var(--h4, 1.35rem);
+}
+.rbsk-support .rbsk-support__text {
+	margin: 0 0 1em;
+	max-inline-size: 60ch;
+}
+.rbsk-support .rbsk-support__links {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+	gap: 0.6rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.rbsk-support .rbsk-support__links li {
+	display: flex;
+	margin: 0;
+}
+.rbsk-support .rbsk-support__link {
+	display: grid;
+	grid-template-columns: 1fr;
+	align-content: center;
+	column-gap: 0.45rem;
+	inline-size: 100%;
+	min-block-size: 2.75rem;
+	padding: 0.6em 0.9em;
+	border: 2px solid var(--rbsk-accent);
+	border-radius: var(--rbsk-radius);
+	background: var(--rbsk-accent);
+	color: #fff;
+	font-size: var(--text-s, 0.95rem);
+	font-weight: 600;
+	line-height: 1.3;
+	text-decoration: none;
+}
+.rbsk-support a.rbsk-support__link:hover,
+.rbsk-support a.rbsk-support__link:focus-visible {
+	background: transparent;
+	color: var(--rbsk-accent);
+}
+.rbsk-support a.rbsk-support__link:focus-visible {
+	outline: 2px solid var(--rbsk-accent);
+	outline-offset: 3px;
+}
+.rbsk-support .rbsk-support__link--icon {
+	grid-template-columns: auto 1fr;
+}
+.rbsk-support .rbsk-support__icon {
+	grid-column: 1;
+	align-self: center;
+}
+.rbsk-support .rbsk-support__link--icon > :not(.rbsk-support__icon) {
+	grid-column: 2;
+}
+.rbsk-support .rbsk-support__amount,
+.rbsk-support .rbsk-support__soon {
+	font-weight: 400;
+	opacity: 0.9;
+}
+.rbsk-support .rbsk-support__soon {
+	font-size: 0.85em;
+	opacity: 0.75;
+}
+.rbsk-support .rbsk-support__link--soon {
+	border-style: dashed;
+	background: transparent;
+	color: inherit;
+	cursor: default;
+}
+.rbsk-support .rbsk-support__more {
+	margin: 1em 0 0;
+	font-weight: 600;
+}
+.rbsk-support .rbsk-support__note {
+	margin: 0.75em 0 0;
+	font-size: var(--text-s, 0.875rem);
+	opacity: 0.8;
+}
+
+/* Legal links (footer). */
+.rbsk-legal .rbsk-legal__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--text-s, 0.875rem);
+}
+.rbsk-legal .rbsk-legal__list li {
+	margin: 0;
+}
+.rbsk-legal a {
+	color: inherit;
+}
+.rbsk-legal-footer {
+	padding: 1rem var(--gutter, 1rem);
+	text-align: center;
+}
+.rbsk-legal-footer .rbsk-legal__list {
+	justify-content: center;
+}
+
+/* For themes without WordPress's screen-reader-text class. */
+.rbsk-support .screen-reader-text {
+	position: absolute !important;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

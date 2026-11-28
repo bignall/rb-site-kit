@@ -1,0 +1,178 @@
+<?php
+/**
+ * Plugin settings, in one option (WP Foundation's Settings).
+ *
+ * @package RBSiteKit
+ */
+
+declare(strict_types=1);
+
+namespace RBSiteKit;
+
+use RBSiteKit\Vendor\Bignall\WPFoundation\Settings\Settings as Store;
+use RBSiteKit\Vendor\Bignall\WPFoundation\Share\Icons;
+use RBSiteKit\Vendor\Bignall\WPFoundation\Share\ShareLinks;
+
+final class Settings {
+
+	public const OPTION = 'rbsk_settings';
+
+	/** Rows on the support links table. */
+	public const SUPPORT_ROWS = 8;
+
+	public const POSITIONS = array( 'after', 'before', 'both', 'none' );
+
+	/** Icons offered for support links. */
+	public const SUPPORT_ICONS = array( 'heart', 'coffee', 'star', 'link', 'share' );
+
+	private static ?Store $store = null;
+
+	public static function store(): Store {
+		if ( null === self::$store ) {
+			self::$store = new Store( self::OPTION, self::defaults(), array( self::class, 'sanitize' ) );
+		}
+		return self::$store;
+	}
+
+	public static function get( string $key ): mixed {
+		return self::store()->get( $key );
+	}
+
+	/**
+	 * Plain strings, not translated: this runs before translations can load.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function defaults(): array {
+		return array(
+			// Sharing.
+			'share_post_types'        => array( 'post', 'wtb_item' ),
+			'share_position'          => 'after',
+			'share_label'             => 'Share this',
+			'share_networks'          => array( 'facebook', 'x', 'bluesky', 'threads', 'linkedin', 'pinterest', 'email' ),
+			'share_icons'             => 1,
+			'share_copy'              => 1,
+			'share_native'            => 1,
+			'share_tags'              => 1,
+			// Support.
+			'support_heading'         => 'Support my work',
+			'support_text'            => 'Everything here is free. If it helps you, you can support my work with a one-time tip or a few dollars a month.',
+			'support_note'            => 'Support payments are not donations and are not tax-deductible.',
+			'support_links'           => array(
+				array( 'label' => 'Tip', 'amount' => '$1 or more, one time', 'url' => '', 'icon' => 'coffee' ),
+				array( 'label' => 'Supporter', 'amount' => '$3 a month', 'url' => '', 'icon' => 'heart' ),
+				array( 'label' => 'Sponsor', 'amount' => '$10 a month', 'url' => '', 'icon' => 'star' ),
+				array( 'label' => 'Patron', 'amount' => '$25 a month', 'url' => '', 'icon' => 'star' ),
+			),
+			'support_page_url'        => '',
+			'support_page_label'      => 'More ways to support',
+			'support_hide_empty'      => 0,
+			'support_after'           => 0,
+			'support_post_types'      => array( 'post' ),
+			// Legal pages.
+			'legal_owner'             => '',
+			'legal_business'          => '',
+			'legal_contact_email'     => '',
+			'legal_contact_url'       => '',
+			'legal_location'          => 'the United States',
+			'legal_mailing_list'      => '',
+			'legal_analytics'         => '',
+			'legal_payments'          => '',
+			'legal_affiliates'        => '',
+			'legal_amazon'            => 0,
+			'legal_comments'          => 1,
+			'legal_pages'             => array( 'privacy' => 0, 'terms' => 0, 'affiliate' => 0, 'accessibility' => 0 ),
+			'legal_footer_support'    => 1,
+			'legal_footer_auto'       => 0,
+			// General.
+			'load_styles'             => 1,
+			'remove_data'             => 0,
+		);
+	}
+
+	/**
+	 * @param array<string, mixed> $input   Submitted settings.
+	 * @param Store                $current Current settings.
+	 * @return array<string, mixed>
+	 */
+	public static function sanitize( array $input, Store $current ): array {
+		$flag  = static fn ( string $key ): int => empty( $input[ $key ] ) ? 0 : 1;
+		$text  = static fn ( string $key ): string => sanitize_text_field( (string) ( $input[ $key ] ?? '' ) );
+		$url   = static fn ( string $key ): string => esc_url_raw( trim( (string) ( $input[ $key ] ?? '' ) ), array( 'https', 'http' ) );
+		$types = static function ( string $key ) use ( $input ): array {
+			$list = is_array( $input[ $key ] ?? null ) ? $input[ $key ] : array();
+			return array_values( array_filter( array_map( 'sanitize_key', $list ), static fn ( string $t ): bool => '' !== $t && post_type_exists( $t ) ) );
+		};
+
+		$networks = is_array( $input['share_networks'] ?? null ) ? array_map( 'sanitize_key', $input['share_networks'] ) : array();
+		$networks = array_values( array_intersect( ShareLinks::NETWORKS, $networks ) );
+
+		$links = array();
+		foreach ( is_array( $input['support_links'] ?? null ) ? $input['support_links'] : array() as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+			$label = sanitize_text_field( (string) ( $row['label'] ?? '' ) );
+			if ( '' === $label ) {
+				continue;
+			}
+			$icon    = sanitize_key( (string) ( $row['icon'] ?? '' ) );
+			$links[] = array(
+				'label'  => $label,
+				'amount' => sanitize_text_field( (string) ( $row['amount'] ?? '' ) ),
+				'url'    => esc_url_raw( trim( (string) ( $row['url'] ?? '' ) ), array( 'https', 'http' ) ),
+				'icon'   => in_array( $icon, self::SUPPORT_ICONS, true ) && Icons::has( $icon ) ? $icon : '',
+			);
+		}
+
+		$position = (string) ( $input['share_position'] ?? 'after' );
+
+		$pages = array();
+		foreach ( array( 'privacy', 'terms', 'affiliate', 'accessibility' ) as $key ) {
+			$id            = absint( $input['legal_pages'][ $key ] ?? 0 );
+			$pages[ $key ] = $id && 'page' === get_post_type( $id ) ? $id : 0;
+		}
+
+		return array(
+			'share_post_types'     => $types( 'share_post_types' ),
+			'share_position'       => in_array( $position, self::POSITIONS, true ) ? $position : 'after',
+			'share_label'          => $text( 'share_label' ),
+			'share_networks'       => $networks,
+			'share_icons'          => $flag( 'share_icons' ),
+			'share_copy'           => $flag( 'share_copy' ),
+			'share_native'         => $flag( 'share_native' ),
+			'share_tags'           => $flag( 'share_tags' ),
+			'support_heading'      => $text( 'support_heading' ),
+			'support_text'         => sanitize_textarea_field( (string) ( $input['support_text'] ?? '' ) ),
+			'support_note'         => sanitize_textarea_field( (string) ( $input['support_note'] ?? '' ) ),
+			'support_links'        => $links,
+			'support_page_url'     => $url( 'support_page_url' ),
+			'support_page_label'   => $text( 'support_page_label' ),
+			'support_hide_empty'   => $flag( 'support_hide_empty' ),
+			'support_after'        => $flag( 'support_after' ),
+			'support_post_types'   => $types( 'support_post_types' ),
+			'legal_owner'          => $text( 'legal_owner' ),
+			'legal_business'       => $text( 'legal_business' ),
+			'legal_contact_email'  => sanitize_email( (string) ( $input['legal_contact_email'] ?? '' ) ),
+			'legal_contact_url'    => $url( 'legal_contact_url' ),
+			'legal_location'       => $text( 'legal_location' ),
+			'legal_mailing_list'   => $text( 'legal_mailing_list' ),
+			'legal_analytics'      => $text( 'legal_analytics' ),
+			'legal_payments'       => $text( 'legal_payments' ),
+			'legal_affiliates'     => $text( 'legal_affiliates' ),
+			'legal_amazon'         => $flag( 'legal_amazon' ),
+			'legal_comments'       => $flag( 'legal_comments' ),
+			'legal_pages'          => $pages,
+			'legal_footer_support' => $flag( 'legal_footer_support' ),
+			'legal_footer_auto'    => $flag( 'legal_footer_auto' ),
+			'load_styles'          => $flag( 'load_styles' ),
+			'remove_data'          => $flag( 'remove_data' ),
+		);
+	}
+
+	/** The site owner's name for the legal pages: the setting, or the site title. */
+	public static function owner(): string {
+		$owner = (string) self::get( 'legal_owner' );
+		return '' !== $owner ? $owner : wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
+	}
+}
