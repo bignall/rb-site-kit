@@ -3,7 +3,7 @@
  * Plugin Name:       RB Site Kit
  * Plugin URI:        https://rbcreativesolutions.net
  * Description:       Share links, support links and legal pages for your site: share buttons after posts, a "Support my work" box, and draft Privacy, Terms, Affiliate Disclosure and Accessibility pages with footer links.
- * Version:           0.1.1
+ * Version:           0.1.2
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            RB Creative Solutions

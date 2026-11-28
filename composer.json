@@ -3,18 +3,6 @@
 	"description": "Share links, support links and legal pages for WordPress sites, with automatic social posts and a daily email to come.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
-	"repositories": [
-		{
-			"type": "path",
-			"url": "../wp-foundation",
-			"options": {
-				"symlink": false,
-				"versions": {
-					"bignall/wp-foundation": "0.1.6"
-				}
-			}
-		}
-	],
 	"require": {
 		"php": ">=8.1",
 		"bignall/wp-foundation": "^0.1.6"

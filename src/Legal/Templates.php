@@ -128,7 +128,7 @@ final class Templates {
 		$out[] = self::h( 'Information, not professional advice' );
 		$out[] = self::p( 'I write about my own experience. Nothing on this site is medical, legal, financial or other professional advice. Please talk to a qualified professional about your own situation.' );
 		$out[] = self::h( 'Recommendations and affiliate links' );
-		$out[] = self::p( 'I recommend things I use or have made. Some links are affiliate links, and I may earn a commission if you buy through them. See the Affiliate Disclosure for details. Prices, availability and descriptions on other sites can change, so check them there.' );
+		$out[] = self::p( 'I recommend things I use, things I have made, and things I would be willing to use myself. Some links are affiliate links, and I may earn a commission if you buy through them. See the Affiliate Disclosure for details. Prices, availability and descriptions on other sites can change, so check them there.' );
 		if ( $s['comments'] ) {
 			$out[] = self::h( 'Comments and things you send' );
 			$out[] = self::p( 'You are responsible for what you post. Please be kind and keep to the topic. I may edit or remove comments that are abusive, off-topic, spam or that share other people\'s private information. By posting, you let me show your comment on the site.' );
@@ -154,7 +154,7 @@ final class Templates {
 		$out[] = self::h( 'What an affiliate link is' );
 		$out[] = self::p( 'Some posts and pages link to books, products and services I use or recommend. Some of those links are affiliate links: if you buy through one, I may earn a small commission. It costs you nothing extra.' );
 		$out[] = self::h( 'How I choose what to recommend' );
-		$out[] = self::p( 'I only recommend things I\'ve used myself or would happily use. A commission never decides what I recommend.' );
+		$out[] = self::p( 'I recommend things I use, things I\'ve made, and things I haven\'t used but would be willing to use myself. A commission never decides what I recommend.' );
 		if ( $s['amazon'] ) {
 			$out[] = self::h( 'Amazon' );
 			$out[] = self::p( 'As an Amazon Associate I earn from qualifying purchases.' );

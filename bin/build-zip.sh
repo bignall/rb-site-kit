@@ -14,11 +14,6 @@ mkdir -p "$DEST" "$OUT"
 cp -r "$ROOT"/{$SLUG.php,readme.txt,composer.json,composer.lock,src,assets} "$DEST/"
 
 cd "$DEST"
-# Until WP Foundation 0.1.6 is released, composer.json points at the local ../wp-foundation checkout.
-# The build runs in a temp folder, so point it at the real path.
-if [ -d "$ROOT/../wp-foundation" ]; then
-	sed -i.bak "s#\"\.\./wp-foundation\"#\"$(cd "$ROOT/../wp-foundation" && pwd)\"#" composer.json composer.lock && rm -f composer.json.bak composer.lock.bak
-fi
 # Full install runs Strauss (a dev dependency), which writes vendor-prefixed/.
 composer install --no-interaction --no-progress --quiet
 # Rebuild the autoloader for runtime code only, then drop everything else in vendor/.

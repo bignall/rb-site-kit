@@ -4,7 +4,7 @@ Tags: share buttons, social sharing, support, privacy policy, footer links
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv2 or later
 
 Share links, a "Support my work" box, and draft legal pages with footer links.
@@ -21,6 +21,10 @@ Share links, a "Support my work" box, and draft legal pages with footer links.
 Settings → Site Kit.
 
 == Changelog ==
+
+= 0.1.2 =
+* Terms of Use and Affiliate Disclosure drafts: recommendations include things you would be willing to use, not only things you use or made.
+* Uses the released WP Foundation 0.1.6.
 
 = 0.1.1 =
 * [rbsk_legal_links items="1" link_class="…"] prints only the list items, for a footer list you built yourself.
