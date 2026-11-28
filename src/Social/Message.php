@@ -133,18 +133,64 @@ final class Message {
 	 * @return array<string, mixed>
 	 */
 	public function payload(): array {
-		return array(
-			'type'       => $this->kind,
-			'id'         => $this->id,
-			'title'      => $this->title,
-			'url'        => $this->url,
-			'text'       => $this->text( 280 ),
-			'short_text' => $this->short,
-			'long_text'  => $this->text( 2000, true, 23, true ),
-			'hashtags'   => $this->hashtags,
-			'disclosure' => $this->disclosure,
-			'image_url'  => $this->image,
+		$data = array(
+			'event'                 => 'rbsk_share',
+			'type'                  => $this->kind,
+			'id'                    => $this->id,
+			'title'                 => $this->title,
+			'url'                   => $this->url,
+			'text'                  => $this->text( 280 ),
+			'threads_text'          => $this->text( 500 ),
+			'short_text'            => $this->short,
+			'long_text'             => $this->text( 2000, true, 23, true ),
+			'hashtags'              => $this->hashtags,
+			'disclosure'            => $this->disclosure,
+			'image_url'             => $this->image,
+			'image_width'           => 0,
+			'image_height'          => 0,
+			'image_alt'             => $this->title,
+			'instagram_text'        => $this->instagramText(),
+			'instagram_image_url'   => '',
+			'pinterest_title'       => self::fit( $this->title, 100 ),
+			'pinterest_description' => self::fit( trim( $this->long . ( '' !== $this->disclosure ? ' ' . $this->disclosure : '' ) ), 500 ),
 		);
+		if ( $this->imageId ) {
+			$src = wp_get_attachment_image_src( $this->imageId, 'large' );
+			if ( $src ) {
+				$data['image_width']  = (int) $src[1];
+				$data['image_height'] = (int) $src[2];
+			}
+			$alt = (string) get_post_meta( $this->imageId, '_wp_attachment_image_alt', true );
+			if ( '' !== $alt ) {
+				$data['image_alt'] = $alt;
+			}
+			$jpeg = InstagramImage::for( $this->imageId );
+			if ( null !== $jpeg ) {
+				$data['instagram_image_url'] = $jpeg['url'];
+			}
+		}
+		return $data;
+	}
+
+	/**
+	 * An Instagram caption: links can't be clicked there, so it points to the link in the bio.
+	 */
+	public function instagramText(): string {
+		$host  = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+		$host  = (string) preg_replace( '/^www\./', '', $host );
+		$parts = array( self::fit( $this->long, 1800 ) );
+		if ( '' !== $this->disclosure ) {
+			$parts[] = $this->disclosure;
+		}
+		$parts[] = 'item' === $this->kind
+			/* translators: %s: site address. */
+			? sprintf( __( 'Where to buy it: %s (link in bio).', 'rb-site-kit' ), $host )
+			/* translators: %s: site address. */
+			: sprintf( __( 'Read it at %s (link in bio).', 'rb-site-kit' ), $host );
+		if ( $this->hashtags ) {
+			$parts[] = implode( ' ', array_slice( $this->hashtags, 0, 10 ) );
+		}
+		return implode( "\n\n", $parts );
 	}
 
 	/**

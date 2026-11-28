@@ -56,16 +56,16 @@ final class SocialTab {
 		);
 
 		$f->heading( 'Mastodon', esc_html__( 'On your Mastodon server: Preferences → Development → New application, with only the “write:statuses” scope. Copy “Your access token”.', 'rb-site-kit' ) );
-		$f->text( 'mastodon_server', __( 'Server', 'rb-site-kit' ), placeholder: 'https://mastodon.social', type: 'url' );
+		$f->text( 'mastodon_server', __( 'Server', 'rb-site-kit' ), esc_html__( 'mastodon.social unless your account is on another server.', 'rb-site-kit' ), placeholder: 'https://mastodon.social', type: 'url' );
 		$f->secret( 'mastodon_token', __( 'Access token', 'rb-site-kit' ) );
 		$f->html(
 			'',
 			static function () use ( $store ): void {
-				self::button( 'check_mastodon', __( 'Check Mastodon (posts nothing)', 'rb-site-kit' ), '' === (string) $store->get( 'mastodon_server' ) );
+				self::button( 'check_mastodon', __( 'Check Mastodon (posts nothing)', 'rb-site-kit' ), '' === (string) $store->get( 'mastodon_token' ) );
 			}
 		);
 
-		$f->heading( __( 'Other networks (webhook)', 'rb-site-kit' ), esc_html__( 'Paste a webhook address from Zapier, Make or n8n. Each post is sent there as JSON, ready for Facebook, Instagram, LinkedIn, Pinterest or X: title, url, text (fits X), long_text, hashtags, disclosure, image_url, type (post or item), reason, test and site.', 'rb-site-kit' ) );
+		$f->heading( __( 'Other networks (webhook)', 'rb-site-kit' ), esc_html__( 'Paste a webhook address from Zapier, Make or n8n. Each post is sent there as JSON: title, url, text (fits X), threads_text, long_text (Facebook, LinkedIn), instagram_text and instagram_image_url (a JPEG Instagram accepts), pinterest_title and pinterest_description, image_url, hashtags, disclosure, type (post or item), reason, test and site. Leave Bluesky and Mastodon out of the automation: they’re posted directly.', 'rb-site-kit' ) );
 		$f->text( 'webhook_url', __( 'Webhook address', 'rb-site-kit' ), placeholder: 'https://hooks.zapier.com/…', type: 'url', class: 'large-text' );
 		$f->html(
 			__( 'Signing secret', 'rb-site-kit' ),

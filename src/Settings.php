@@ -96,7 +96,7 @@ final class Settings {
 			'bluesky_handle'          => '',
 			'bluesky_password'        => '',
 			'bluesky_server'          => '',
-			'mastodon_server'         => '',
+			'mastodon_server'         => 'https://mastodon.social',
 			'mastodon_token'          => '',
 			'webhook_url'             => '',
 			// General.
@@ -191,7 +191,7 @@ final class Settings {
 			'bluesky_handle'       => self::blueskyHandle( $text( 'bluesky_handle' ), $url( 'bluesky_server' ) ),
 			'bluesky_password'     => $current->secret( $input, 'bluesky_password' ),
 			'bluesky_server'       => $url( 'bluesky_server' ),
-			'mastodon_server'      => $url( 'mastodon_server' ) ?: ( '' !== $text( 'mastodon_server' ) ? esc_url_raw( 'https://' . $text( 'mastodon_server' ) ) : '' ),
+			'mastodon_server'      => $url( 'mastodon_server' ) ?: ( '' !== $text( 'mastodon_server' ) ? esc_url_raw( 'https://' . $text( 'mastodon_server' ) ) : 'https://mastodon.social' ),
 			'mastodon_token'       => $current->secret( $input, 'mastodon_token' ),
 			'webhook_url'          => esc_url_raw( trim( (string) ( $input['webhook_url'] ?? '' ) ), array( 'https' ) ),
 			'load_styles'          => $flag( 'load_styles' ),
