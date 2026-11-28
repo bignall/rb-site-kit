@@ -188,7 +188,7 @@ final class Settings {
 			'social_items'         => $flag( 'social_items' ),
 			'social_avoid_days'    => max( 1, min( 365, (int) ( $input['social_avoid_days'] ?? 30 ) ) ),
 			'social_disclosure'    => $text( 'social_disclosure' ),
-			'bluesky_handle'       => ltrim( $text( 'bluesky_handle' ), '@' ),
+			'bluesky_handle'       => self::blueskyHandle( $text( 'bluesky_handle' ), $url( 'bluesky_server' ) ),
 			'bluesky_password'     => $current->secret( $input, 'bluesky_password' ),
 			'bluesky_server'       => $url( 'bluesky_server' ),
 			'mastodon_server'      => $url( 'mastodon_server' ) ?: ( '' !== $text( 'mastodon_server' ) ? esc_url_raw( 'https://' . $text( 'mastodon_server' ) ) : '' ),
@@ -197,6 +197,21 @@ final class Settings {
 			'load_styles'          => $flag( 'load_styles' ),
 			'remove_data'          => $flag( 'remove_data' ),
 		);
+	}
+
+	/**
+	 * A Bluesky handle as Bluesky expects it: "@name" or "name" on bsky.social becomes
+	 * "name.bsky.social". Email addresses and custom-domain handles are kept.
+	 *
+	 * @param string $handle Handle as typed.
+	 * @param string $server Bluesky server, '' for bsky.social.
+	 */
+	public static function blueskyHandle( string $handle, string $server = '' ): string {
+		$handle = strtolower( ltrim( trim( $handle ), '@' ) );
+		if ( '' !== $handle && ! str_contains( $handle, '.' ) && ! str_contains( $handle, '@' ) && ( '' === $server || str_contains( $server, 'bsky.social' ) ) ) {
+			$handle .= '.bsky.social';
+		}
+		return $handle;
 	}
 
 	/** The site owner's name for the legal pages: the setting, or the site title. */

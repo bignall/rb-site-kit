@@ -44,4 +44,11 @@ final class MessageTest extends TestCase {
 		$this->assertSame( 'ServiceDogs', Message::tagWord( 'service dogs' ) );
 		$this->assertSame( 'Café', Message::tagWord( 'café' ) );
 	}
+
+	public function test_bluesky_handle(): void {
+		$this->assertSame( 'bignall.bsky.social', \RBSiteKit\Settings::blueskyHandle( '@Bignall' ) );
+		$this->assertSame( 'rosinabignall.com', \RBSiteKit\Settings::blueskyHandle( 'rosinabignall.com' ) );
+		$this->assertSame( 'me@example.com', \RBSiteKit\Settings::blueskyHandle( 'me@example.com' ) );
+		$this->assertSame( 'name', \RBSiteKit\Settings::blueskyHandle( 'name', 'https://pds.example.com' ) );
+	}
 }
