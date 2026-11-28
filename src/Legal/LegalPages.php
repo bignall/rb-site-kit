@@ -148,7 +148,7 @@ final class LegalPages {
 	/**
 	 * Published legal pages, in order, plus the support link when turned on.
 	 *
-	 * @return list<array{key: string, title: string, url: string}>
+	 * @return list<array{key: string, title: string, url: string, current?: bool}>
 	 */
 	public static function links(): array {
 		$links = array();
@@ -156,9 +156,10 @@ final class LegalPages {
 			$id = self::pageId( $key );
 			if ( $id && 'publish' === get_post_status( $id ) ) {
 				$links[] = array(
-					'key'   => $key,
-					'title' => wp_strip_all_tags( get_the_title( $id ) ),
-					'url'   => (string) get_permalink( $id ),
+					'key'     => $key,
+					'title'   => wp_strip_all_tags( get_the_title( $id ) ),
+					'url'     => (string) get_permalink( $id ),
+					'current' => is_page( $id ),
 				);
 			}
 		}
@@ -192,7 +193,7 @@ final class LegalPages {
 		App::styles();
 		$html = '<nav class="rbsk-legal' . ( '' !== $class ? ' ' . esc_attr( $class ) : '' ) . '" aria-label="' . esc_attr__( 'Legal', 'rb-site-kit' ) . '"><ul class="rbsk-legal__list">';
 		foreach ( $links as $link ) {
-			$html .= '<li class="rbsk-legal__item rbsk-legal__item--' . esc_attr( (string) $link['key'] ) . '"><a href="' . esc_url( (string) $link['url'] ) . '">' . esc_html( (string) $link['title'] ) . '</a></li>';
+			$html .= '<li class="rbsk-legal__item rbsk-legal__item--' . esc_attr( (string) $link['key'] ) . '"><a href="' . esc_url( (string) $link['url'] ) . '"' . ( ! empty( $link['current'] ) ? ' aria-current="page"' : '' ) . '>' . esc_html( (string) $link['title'] ) . '</a></li>';
 		}
 		return $html . '</ul></nav>';
 	}
@@ -208,7 +209,7 @@ final class LegalPages {
 		foreach ( self::links() as $link ) {
 			$html .= '<li' . ( '' !== $item_class ? ' class="' . esc_attr( $item_class ) . '"' : '' ) . '><a'
 				. ( '' !== $link_class ? ' class="' . esc_attr( $link_class ) . '"' : '' )
-				. ' href="' . esc_url( (string) $link['url'] ) . '">' . esc_html( (string) $link['title'] ) . '</a></li>';
+				. ' href="' . esc_url( (string) $link['url'] ) . '"' . ( ! empty( $link['current'] ) ? ' aria-current="page"' : '' ) . '>' . esc_html( (string) $link['title'] ) . '</a></li>';
 		}
 		return $html;
 	}

@@ -91,7 +91,7 @@ final class Templates {
 			: self::p( 'I don\'t use analytics or advertising tools that follow you around the web.' );
 		$out[] = self::p( 'Like any website, the site\'s host and security services see your IP address and browser details when you visit. They use them to deliver pages and block attacks, and keep server logs for a short time.' );
 		$out[] = self::h( 'Cookies', 3 );
-		$out[] = self::p( 'The site uses a few cookies: WordPress sets some when you log in or leave a comment, and the services named above may set their own. You can block or delete cookies in your browser; the site still works without them.' );
+		$out[] = self::p( sprintf( 'The site uses a few cookies: WordPress sets some when you log in%s, and the services named above may set their own. You can block or delete cookies in your browser; the site still works without them.', $s['comments'] ? ' or leave a comment' : '' ) );
 		if ( '' !== $s['affiliates'] || $s['amazon'] ) {
 			$out[] = self::h( 'Affiliate links', 3 );
 			$out[] = self::p( 'Some links are affiliate links. When you click one, the store you visit may set a cookie so it can tell that you came from this site. What happens there is covered by that store\'s privacy policy.' );
@@ -101,7 +101,7 @@ final class Templates {
 		$out[] = self::h( 'Who I share it with' );
 		$out[] = self::p( 'Only the services that help run the site and send emails, as described above, and only what they need. I don\'t sell, rent or trade your information. I would share it if the law required me to.' );
 		$out[] = self::h( 'How long I keep it' );
-		$out[] = self::p( 'Mailing list details are kept until you unsubscribe or ask me to delete them. Comments are kept as long as they are on the site. Messages are kept as long as I need them to help you.' );
+		$out[] = self::p( 'Mailing list details are kept until you unsubscribe or ask me to delete them.' . ( $s['comments'] ? ' Comments are kept as long as they are on the site.' : '' ) . ' Messages are kept as long as I need them to help you.' );
 		$out[] = self::h( 'Your choices' );
 		$out[] = self::ul(
 			array(

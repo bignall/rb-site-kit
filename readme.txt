@@ -4,7 +4,7 @@ Tags: share buttons, social sharing, support, privacy policy, footer links
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPLv2 or later
 
 Share links, a "Support my work" box, and draft legal pages with footer links.
@@ -21,6 +21,10 @@ Share links, a "Support my work" box, and draft legal pages with footer links.
 Settings → Site Kit.
 
 == Changelog ==
+
+= 0.1.3 =
+* Privacy Policy draft only mentions comments when visitors can leave them.
+* Legal links mark the page you're on with aria-current="page".
 
 = 0.1.2 =
 * Terms of Use and Affiliate Disclosure drafts: recommendations include things you would be willing to use, not only things you use or made.
