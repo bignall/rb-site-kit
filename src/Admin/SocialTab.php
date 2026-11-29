@@ -65,7 +65,7 @@ final class SocialTab {
 			}
 		);
 
-		$f->heading( __( 'Other networks (webhook)', 'rb-site-kit' ), esc_html__( 'Paste a webhook address from Zapier, Make or n8n. Each post is sent there as JSON: title, url, text (fits X), threads_text, long_text (Facebook, LinkedIn), instagram_text and instagram_image_url (a JPEG Instagram accepts), pinterest_title and pinterest_description, image_url, hashtags, disclosure, type (post or item), reason, test and site. Leave Bluesky and Mastodon out of the automation: they’re posted directly.', 'rb-site-kit' ) );
+		$f->heading( __( 'Other networks (webhook)', 'rb-site-kit' ), esc_html__( 'Paste a webhook address from Zapier, Make or n8n. Each post is sent there as JSON: title, url, text (fits X), threads_text, long_text (Facebook), linkedin_text (LinkedIn's escaped format), instagram_text and instagram_image_url (a JPEG Instagram accepts), pinterest_title and pinterest_description, image_url, hashtags, disclosure, type (post or item), reason, test and site. Leave Bluesky and Mastodon out of the automation: they’re posted directly.', 'rb-site-kit' ) );
 		$f->text( 'webhook_url', __( 'Webhook address', 'rb-site-kit' ), placeholder: 'https://hooks.zapier.com/…', type: 'url', class: 'large-text' );
 		$f->html(
 			__( 'Signing secret', 'rb-site-kit' ),

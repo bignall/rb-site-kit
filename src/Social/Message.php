@@ -150,6 +150,7 @@ final class Message {
 			'image_height'          => 0,
 			'image_alt'             => $this->title,
 			'instagram_text'        => $this->instagramText(),
+			'linkedin_text'         => self::littleText( $this->text( 2900, true, 23, true ) ),
 			'instagram_image_url'   => '',
 			'pinterest_title'       => self::fit( $this->title, 100 ),
 			'pinterest_description' => self::fit( trim( $this->long . ( '' !== $this->disclosure ? ' ' . $this->disclosure : '' ) ), 500 ),
@@ -170,6 +171,16 @@ final class Message {
 			}
 		}
 		return $data;
+	}
+
+	/**
+	 * Text in LinkedIn's "little text" format, where | { } @ [ ] ( ) < > # * _ ~ and \ have
+	 * special meanings and must be escaped with a backslash, or LinkedIn rejects the post.
+	 *
+	 * @param string $text Plain text.
+	 */
+	public static function littleText( string $text ): string {
+		return (string) preg_replace( '/([\\\\|{}@\[\]()<>#*_~])/', '\\\\$1', $text );
 	}
 
 	/**

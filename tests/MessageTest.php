@@ -51,4 +51,8 @@ final class MessageTest extends TestCase {
 		$this->assertSame( 'me@example.com', \RBSiteKit\Settings::blueskyHandle( 'me@example.com' ) );
 		$this->assertSame( 'name', \RBSiteKit\Settings::blueskyHandle( 'name', 'https://pds.example.com' ) );
 	}
+
+	public function test_little_text_escapes_linkedin_reserved_characters(): void {
+		$this->assertSame( 'Habits \\(book\\) \\#ad \\@me a\\_b', Message::littleText( 'Habits (book) #ad @me a_b' ) );
+	}
 }
