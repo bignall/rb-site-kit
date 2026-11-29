@@ -10,6 +10,11 @@ VERSION="$(sed -n 's/^ \* Version: *//p' "$ROOT/$SLUG.php" | tr -d '[:space:]')"
 WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
 DEST="$WORK/$SLUG"
 
+# Stop on any PHP syntax error before building (a straight apostrophe in a string once broke a release).
+for f in "$ROOT/$SLUG.php" $(find "$ROOT/src" -name '*.php'); do
+	php -l "$f" >/dev/null || { php -l "$f"; exit 1; }
+done
+
 mkdir -p "$DEST" "$OUT"
 cp -r "$ROOT"/{$SLUG.php,readme.txt,composer.json,composer.lock,src,assets} "$DEST/"
 

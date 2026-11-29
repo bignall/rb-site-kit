@@ -4,7 +4,7 @@ Tags: share buttons, social sharing, support, privacy policy, footer links
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 License: GPLv2 or later
 
 Share links, automatic social posts, a "Support my work" box, and draft legal pages with footer links.
@@ -26,6 +26,10 @@ Settings → Site Kit.
 Automatic social posts are off until you turn them on. Then, for each post shared, RB Site Kit sends the post's title, excerpt or social text, hashtags, link and featured image to the networks you set up: Bluesky (https://bsky.social or your own server; terms https://bsky.social/about/support/tos, privacy https://bsky.social/about/support/privacy-policy), your Mastodon server, and your webhook address. Nothing else is sent anywhere.
 
 == Changelog ==
+
+= 0.2.3 =
+* Fixed: the Social posting settings page showed a PHP error in 0.2.2.
+* The release build now checks every PHP file for syntax errors first.
 
 = 0.2.2 =
 * Webhook data adds linkedin_text: the longer post in LinkedIn's "little text" format, with ( ) # @ and the other reserved characters escaped so LinkedIn accepts it.
