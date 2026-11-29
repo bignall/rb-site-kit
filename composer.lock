@@ -4,15 +4,21 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ef834ac9941dee7c8d708c401ab31ff1",
+    "content-hash": "3849a5a1614c9451329ce3e132452454",
     "packages": [
         {
             "name": "bignall/wp-foundation",
             "version": "0.1.7",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/bignall/wp-foundation.git",
+                "reference": "8aa3a20ad572a4e721b84313f23fdb86f40d41cb"
+            },
             "dist": {
-                "type": "path",
-                "url": "../wp-foundation",
-                "reference": "5115d8eaf9dfb73dc09ebf24d8c300ed55723275"
+                "type": "zip",
+                "url": "https://api.github.com/repos/bignall/wp-foundation/zipball/8aa3a20ad572a4e721b84313f23fdb86f40d41cb",
+                "reference": "8aa3a20ad572a4e721b84313f23fdb86f40d41cb",
+                "shasum": ""
             },
             "require": {
                 "php": ">=8.1"
@@ -33,31 +39,7 @@
                     "Bignall\\WPFoundation\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Bignall\\WPFoundation\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "@test:unit"
-                ],
-                "test:unit": [
-                    "phpunit --testsuite unit"
-                ],
-                "test:integration": [
-                    "phpunit -c phpunit-integration.xml.dist"
-                ],
-                "lint": [
-                    "phpcs"
-                ],
-                "lint:fix": [
-                    "phpcbf"
-                ],
-                "analyse": [
-                    "phpstan analyse --memory-limit=1G"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "GPL-2.0-or-later"
             ],
@@ -79,10 +61,11 @@
                 "uninstall",
                 "wordpress"
             ],
-            "transport-options": {
-                "symlink": false,
-                "relative": true
-            }
+            "support": {
+                "issues": "https://github.com/bignall/wp-foundation/issues",
+                "source": "https://github.com/bignall/wp-foundation/tree/0.1.7"
+            },
+            "time": "2026-11-29T01:11:51+00:00"
         }
     ],
     "packages-dev": [
