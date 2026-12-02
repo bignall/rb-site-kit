@@ -19,6 +19,7 @@ final class App {
 		self::$plugin = $plugin;
 		Share::init();
 		Support::init();
+		Store::init();
 		Legal\LegalPages::init();
 		Blocks::init();
 		Social\Poster::init();

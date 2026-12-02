@@ -4,7 +4,7 @@ Tags: share buttons, social sharing, support, privacy policy, footer links
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.2.3
+Stable tag: 0.2.4
 License: GPLv2 or later
 
 Share links, automatic social posts, a "Support my work" box, and draft legal pages with footer links.
@@ -17,6 +17,7 @@ Share links, automatic social posts, a "Support my work" box, and draft legal pa
 * **Support my work**: a box with up to eight support options (name, amount, link, icon), a link to your support page and a small note. Options without a link show "Link coming soon". Add it after posts, or with [rbsk_support], [rbsk_support compact="1"], [rbsk_support_link] or the "Support box" block.
 * **Legal pages**: makes starting drafts of a Privacy Policy, Terms of Use, Affiliate Disclosure and Accessibility Statement from a few details (who runs the site, mailing list service, analytics, payment services, affiliate programs). Existing pages are used, never changed. They are plain-language starting points, not legal advice.
 * **Footer links** to the published legal pages and your support page: [rbsk_legal_links] or [rbsk_legal_links items="1" link_class="your-link-class"] inside your own footer list, or the "Legal links" block, or a setting that prints them at the bottom of every page.
+* **Store button text** for FluentCart: change "Buy Now" for each product (for example "Support Now" on a support subscription) or for every product, on product pages, product cards and the Buy Now block. The screen-reader label changes too.
 * Styles follow Automatic.css variables when present. Built on WP Foundation.
 
 Settings → Site Kit.
@@ -26,6 +27,9 @@ Settings → Site Kit.
 Automatic social posts are off until you turn them on. Then, for each post shared, RB Site Kit sends the post's title, excerpt or social text, hashtags, link and featured image to the networks you set up: Bluesky (https://bsky.social or your own server; terms https://bsky.social/about/support/tos, privacy https://bsky.social/about/support/privacy-policy), your Mastodon server, and your webhook address. Nothing else is sent anywhere.
 
 == Changelog ==
+
+= 0.2.4 =
+* New Store tab: change FluentCart's "Buy Now" button text for each product, or for every product. The screen-reader label changes with it. Developers can use the rbsk_buy_button_label filter.
 
 = 0.2.3 =
 * Fixed: the Social posting settings page showed a PHP error in 0.2.2.

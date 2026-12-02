@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings → Site Kit: Sharing, Support, Legal and General tabs, on WP Foundation's SettingsPage.
+ * Settings → Site Kit: Sharing, Support, Store, Legal, Social posting and General tabs, on WP Foundation's SettingsPage.
  *
  * @package RBSiteKit
  */
@@ -36,6 +36,7 @@ final class SettingsPage {
 			->tab( 'rbsk-sharing', __( 'Sharing', 'rb-site-kit' ), array( self::class, 'sharingRows' ), __( 'Share links', 'rb-site-kit' ) )
 			->tab( 'rbsk-support', __( 'Support', 'rb-site-kit' ), array( self::class, 'supportRows' ), __( 'Support my work', 'rb-site-kit' ) )
 			->tab( 'rbsk-legal', __( 'Legal', 'rb-site-kit' ), array( self::class, 'legalRows' ), __( 'Legal pages', 'rb-site-kit' ) )
+			->tab( 'rbsk-store', __( 'Store', 'rb-site-kit' ), array( self::class, 'storeRows' ), __( 'FluentCart buttons', 'rb-site-kit' ) )
 			->tab( 'rbsk-social', __( 'Social posting', 'rb-site-kit' ), array( SocialTab::class, 'rows' ), __( 'Automatic social posts', 'rb-site-kit' ) )
 			->tab( 'rbsk-general', __( 'General', 'rb-site-kit' ), array( self::class, 'generalRows' ) )
 			->after(
@@ -232,6 +233,43 @@ final class SettingsPage {
 		$f->heading( __( 'Footer links', 'rb-site-kit' ), wp_kses_post( __( 'Put <code>[rbsk_legal_links]</code> or the "Legal links" block in your footer. Only published pages are linked.', 'rb-site-kit' ) ) );
 		$f->checkbox( 'legal_footer_support', __( 'Support link', 'rb-site-kit' ), __( 'Add the support page to the footer links', 'rb-site-kit' ) );
 		$f->checkbox( 'legal_footer_auto', __( 'No footer to edit?', 'rb-site-kit' ), __( 'Print the links at the very bottom of every page instead', 'rb-site-kit' ) );
+	}
+
+	public static function storeRows( Fields $f ): void {
+		$store = $f->settings();
+		$f->html(
+			'',
+			static function (): void {
+				echo '<p>' . esc_html__( 'FluentCart\'s buy buttons say "Buy Now". Change the words for each product here, for example "Support Now" for a support subscription. The screen-reader label changes too.', 'rb-site-kit' ) . '</p>';
+			}
+		);
+		$f->text( 'store_buy_default', __( 'All products', 'rb-site-kit' ), esc_html__( 'Used for any product without its own text below. Leave empty to keep "Buy Now".', 'rb-site-kit' ), placeholder: __( 'Buy Now', 'rb-site-kit' ) );
+		$f->html(
+			__( 'Each product', 'rb-site-kit' ),
+			static function () use ( $store ): void {
+				$products = \RBSiteKit\Store::products();
+				if ( array() === $products ) {
+					echo '<p class="description">' . esc_html__( 'No FluentCart products yet. Install FluentCart and add a product, then come back here.', 'rb-site-kit' ) . '</p>';
+					return;
+				}
+				$labels  = (array) $store->get( 'store_buy_labels' );
+				$default = (string) $store->get( 'store_buy_default' );
+				echo '<table class="widefat striped" style="max-width:40rem"><thead><tr><th>' . esc_html__( 'Product', 'rb-site-kit' ) . '</th><th>' . esc_html__( 'Button text', 'rb-site-kit' ) . '</th></tr></thead><tbody>';
+				foreach ( $products as $id => $title ) {
+					$field = 'rbsk-buy-' . $id;
+					printf(
+						'<tr><th scope="row" style="width:45%%"><label for="%1$s">%2$s</label></th><td><input type="text" id="%1$s" style="width:100%%" name="%3$s" value="%4$s" placeholder="%5$s" /></td></tr>',
+						esc_attr( $field ),
+						esc_html( $title ),
+						esc_attr( $store->field( 'store_buy_labels', (string) $id ) ),
+						esc_attr( (string) ( $labels[ $id ] ?? '' ) ),
+						esc_attr( '' !== $default ? $default : __( 'Buy Now', 'rb-site-kit' ) )
+					);
+				}
+				echo '</tbody></table>';
+				echo '<p class="description">' . esc_html__( 'Leave a box empty to use the text for all products.', 'rb-site-kit' ) . '</p>';
+			}
+		);
 	}
 
 	public static function generalRows( Fields $f ): void {

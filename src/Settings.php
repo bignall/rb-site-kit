@@ -99,6 +99,9 @@ final class Settings {
 			'mastodon_server'         => 'https://mastodon.social',
 			'mastodon_token'          => '',
 			'webhook_url'             => '',
+			// Store (FluentCart).
+			'store_buy_default'       => '',
+			'store_buy_labels'        => array(),
 			// General.
 			'load_styles'             => 1,
 			'remove_data'             => 0,
@@ -138,6 +141,18 @@ final class Settings {
 				'url'    => esc_url_raw( trim( (string) ( $row['url'] ?? '' ) ), array( 'https', 'http' ) ),
 				'icon'   => in_array( $icon, self::SUPPORT_ICONS, true ) && Icons::has( $icon ) ? $icon : '',
 			);
+		}
+
+		// Button text per FluentCart product. Kept as it was if the Store tab wasn't on the form.
+		$buy_labels = (array) $current->get( 'store_buy_labels' );
+		if ( is_array( $input['store_buy_labels'] ?? null ) ) {
+			$buy_labels = array();
+			foreach ( $input['store_buy_labels'] as $id => $label ) {
+				$label = sanitize_text_field( (string) $label );
+				if ( absint( $id ) && '' !== $label ) {
+					$buy_labels[ absint( $id ) ] = $label;
+				}
+			}
 		}
 
 		$position = (string) ( $input['share_position'] ?? 'after' );
@@ -194,6 +209,8 @@ final class Settings {
 			'mastodon_server'      => $url( 'mastodon_server' ) ?: ( '' !== $text( 'mastodon_server' ) ? esc_url_raw( 'https://' . $text( 'mastodon_server' ) ) : 'https://mastodon.social' ),
 			'mastodon_token'       => $current->secret( $input, 'mastodon_token' ),
 			'webhook_url'          => esc_url_raw( trim( (string) ( $input['webhook_url'] ?? '' ) ), array( 'https' ) ),
+			'store_buy_default'    => array_key_exists( 'store_buy_default', $input ) ? $text( 'store_buy_default' ) : (string) $current->get( 'store_buy_default' ),
+			'store_buy_labels'     => $buy_labels,
 			'load_styles'          => $flag( 'load_styles' ),
 			'remove_data'          => $flag( 'remove_data' ),
 		);
