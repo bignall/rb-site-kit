@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace RBSiteKit;
 
-use RBSiteKit\Vendor\Bignall\WPFoundation\Share\Icons;
 
 final class Support {
 
@@ -82,7 +81,7 @@ final class Support {
 		if ( $links ) {
 			$html .= '<ul class="rbsk-support__links">';
 			foreach ( $links as $link ) {
-				$inner = ( '' !== $link['icon'] ? Icons::svg( $link['icon'], 'rbsk-support__icon', 18 ) : '' )
+				$inner = ( '' !== $link['icon'] ? SupportIcons::svg( $link['icon'], 'rbsk-support__icon', 18 ) : '' )
 					. '<span class="rbsk-support__label">' . esc_html( $link['label'] ) . '</span>'
 					. ( '' !== $link['amount'] ? '<span class="rbsk-support__amount">' . esc_html( $link['amount'] ) . '</span>' : '' );
 				$class = 'rbsk-support__link' . ( '' !== $link['icon'] ? ' rbsk-support__link--icon' : '' );

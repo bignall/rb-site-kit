@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace RBSiteKit;
 
 use RBSiteKit\Vendor\Bignall\WPFoundation\Settings\Settings as Store;
-use RBSiteKit\Vendor\Bignall\WPFoundation\Share\Icons;
 use RBSiteKit\Vendor\Bignall\WPFoundation\Share\ShareLinks;
 
 final class Settings {
@@ -21,9 +20,6 @@ final class Settings {
 	public const SUPPORT_ROWS = 8;
 
 	public const POSITIONS = array( 'after', 'before', 'both', 'none' );
-
-	/** Icons offered for support links. */
-	public const SUPPORT_ICONS = array( 'heart', 'coffee', 'star', 'link', 'share' );
 
 	private static ?Store $store = null;
 
@@ -59,7 +55,7 @@ final class Settings {
 			'support_text'            => 'Everything here is free. If it helps you, you can support my work with a one-time tip or a few dollars a month.',
 			'support_note'            => 'Support payments are not donations and are not tax-deductible.',
 			'support_links'           => array(
-				array( 'label' => 'Tip', 'amount' => '$1 or more, one time', 'url' => '', 'icon' => 'coffee' ),
+				array( 'label' => 'Tip', 'amount' => '$1 or more, one time', 'url' => '', 'icon' => 'gift' ),
 				array( 'label' => 'Supporter', 'amount' => '$3 a month', 'url' => '', 'icon' => 'heart' ),
 				array( 'label' => 'Sponsor', 'amount' => '$10 a month', 'url' => '', 'icon' => 'star' ),
 				array( 'label' => 'Patron', 'amount' => '$25 a month', 'url' => '', 'icon' => 'star' ),
@@ -134,12 +130,12 @@ final class Settings {
 			if ( '' === $label ) {
 				continue;
 			}
-			$icon    = sanitize_key( (string) ( $row['icon'] ?? '' ) );
+			$icon    = SupportIcons::normalize( sanitize_key( (string) ( $row['icon'] ?? '' ) ) );
 			$links[] = array(
 				'label'  => $label,
 				'amount' => sanitize_text_field( (string) ( $row['amount'] ?? '' ) ),
 				'url'    => esc_url_raw( trim( (string) ( $row['url'] ?? '' ) ), array( 'https', 'http' ) ),
-				'icon'   => in_array( $icon, self::SUPPORT_ICONS, true ) && Icons::has( $icon ) ? $icon : '',
+				'icon'   => $icon,
 			);
 		}
 

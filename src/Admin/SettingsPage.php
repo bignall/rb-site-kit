@@ -12,6 +12,7 @@ namespace RBSiteKit\Admin;
 use RBSiteKit\Legal\LegalPages;
 use RBSiteKit\Legal\Templates;
 use RBSiteKit\Settings;
+use RBSiteKit\SupportIcons;
 use RBSiteKit\Vendor\Bignall\WPFoundation\Plugin;
 use RBSiteKit\Vendor\Bignall\WPFoundation\Settings\Fields;
 use RBSiteKit\Vendor\Bignall\WPFoundation\Settings\SettingsPage as Page;
@@ -140,7 +141,7 @@ final class SettingsPage {
 				$icons = array(
 					''       => __( 'No icon', 'rb-site-kit' ),
 					'heart'  => __( 'Heart', 'rb-site-kit' ),
-					'coffee' => __( 'Coffee', 'rb-site-kit' ),
+					'gift'   => __( 'Gift', 'rb-site-kit' ),
 					'star'   => __( 'Star', 'rb-site-kit' ),
 					'link'   => __( 'Link', 'rb-site-kit' ),
 					'share'  => __( 'Arrow', 'rb-site-kit' ),
@@ -157,7 +158,7 @@ final class SettingsPage {
 					printf( '<td><input type="url" style="width:100%%" name="%s" value="%s" placeholder="https://" aria-label="%s" /></td>', esc_attr( $name( 'url' ) ), esc_attr( (string) ( $row['url'] ?? '' ) ), esc_attr( __( 'Link', 'rb-site-kit' ) . ', ' . $n ) );
 					echo '<td><select name="' . esc_attr( $name( 'icon' ) ) . '" aria-label="' . esc_attr( __( 'Icon', 'rb-site-kit' ) . ', ' . $n ) . '">';
 					foreach ( $icons as $value => $text ) {
-						echo '<option value="' . esc_attr( $value ) . '"' . selected( (string) ( $row['icon'] ?? '' ), $value, false ) . '>' . esc_html( $text ) . '</option>';
+						echo '<option value="' . esc_attr( $value ) . '"' . selected( SupportIcons::normalize( (string) ( $row['icon'] ?? '' ) ), $value, false ) . '>' . esc_html( $text ) . '</option>';
 					}
 					echo '</select></td></tr>';
 				}
