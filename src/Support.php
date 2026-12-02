@@ -91,8 +91,13 @@ final class Support {
 						. '<span class="rbsk-support__soon">' . esc_html__( 'Link coming soon', 'rb-site-kit' ) . '</span></span></li>';
 					continue;
 				}
-				$html .= '<li><a class="' . $class . '" href="' . esc_url( $link['url'] ) . '" target="_blank" rel="noopener">' . $inner
-					. '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'rb-site-kit' ) . '</span></a></li>';
+				// Links to this site open in the same tab; other sites (a fundraiser, a tip jar) in a new one.
+				if ( self::isExternal( $link['url'], home_url( '/' ) ) ) {
+					$html .= '<li><a class="' . $class . '" href="' . esc_url( $link['url'] ) . '" target="_blank" rel="noopener">' . $inner
+						. '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'rb-site-kit' ) . '</span></a></li>';
+					continue;
+				}
+				$html .= '<li><a class="' . $class . '" href="' . esc_url( $link['url'] ) . '">' . $inner . '</a></li>';
 			}
 			$html .= '</ul>';
 		}
@@ -103,6 +108,22 @@ final class Support {
 			$html .= '<p class="rbsk-support__note">' . esc_html( $note ) . '</p>';
 		}
 		return $html . '</aside>';
+	}
+
+	/**
+	 * Whether a link goes to another site. Relative links and links to this site's host
+	 * (with or without "www.") are not external.
+	 *
+	 * @param string $url  The link.
+	 * @param string $home This site's address.
+	 */
+	public static function isExternal( string $url, string $home ): bool {
+		$host = strtolower( (string) parse_url( $url, PHP_URL_HOST ) );
+		if ( '' === $host ) {
+			return false;
+		}
+		$strip = static fn ( string $h ): string => (string) preg_replace( '#^www\.#', '', $h );
+		return $strip( $host ) !== $strip( strtolower( (string) parse_url( $home, PHP_URL_HOST ) ) );
 	}
 
 	/** Text of the link to the support page. */
