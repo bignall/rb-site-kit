@@ -1,9 +1,9 @@
 <?php
 /**
- * What gets posted about a blog post or a Where to Buy item, and the text for each network,
+ * What gets posted about a blog post or a PickShelf item, and the text for each network,
  * fitted to its length limit.
  *
- * Items use their reviewed social posts from Where to Buy and always carry the affiliate
+ * Items use their reviewed social posts from PickShelf and always carry the affiliate
  * disclosure. Blog posts use their title and excerpt. Every message links to the page on this
  * site, never straight to a store.
  *
@@ -59,8 +59,9 @@ final class Message {
 		$image = $thumb ? (string) wp_get_attachment_image_url( $thumb, 'large' ) : '';
 
 		if ( self::isItem( $post ) ) {
-			$s = \WhereToBuy\Social::get( $id );
-			if ( ! \WhereToBuy\Social::isReady( $id ) ) {
+			$social = (string) self::itemSocial();
+			$s      = $social::get( $id );
+			if ( ! $social::isReady( $id ) ) {
 				return null;
 			}
 			$message = new self( 'item', $id, $title, $url, $s['short'], '' !== $s['long'] ? $s['long'] : $s['short'], $s['tags'], $image, $thumb, trim( (string) Settings::get( 'social_disclosure' ) ) );
@@ -85,13 +86,30 @@ final class Message {
 		return $filtered instanceof self ? $filtered : $message;
 	}
 
+	/** Item post types: PickShelf's, and Where to Buy's from before it was renamed. */
+	public const ITEM_TYPES = array( 'pickshelf_item', 'wtb_item' );
+
 	/**
-	 * Whether a post is a Where to Buy item (and Where to Buy can tell us its social posts).
+	 * The class that knows an item's social posts: PickShelf's, or Where to Buy's before 0.15.0.
+	 *
+	 * @return class-string|null
+	 */
+	public static function itemSocial(): ?string {
+		foreach ( array( '\\PickShelf\\Social', '\\WhereToBuy\\Social' ) as $class ) {
+			if ( class_exists( $class ) ) {
+				return $class;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Whether a post is a PickShelf item (and PickShelf can tell us its social posts).
 	 *
 	 * @param \WP_Post $post Post.
 	 */
 	public static function isItem( \WP_Post $post ): bool {
-		return 'wtb_item' === $post->post_type && class_exists( '\\WhereToBuy\\Social' );
+		return in_array( $post->post_type, self::ITEM_TYPES, true ) && null !== self::itemSocial();
 	}
 
 	/**

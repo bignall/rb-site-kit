@@ -31,7 +31,7 @@ final class SocialTab {
 		$f->html(
 			'',
 			static function (): void {
-				echo '<p>' . esc_html__( 'Share new posts when you publish them, and one post or Where to Buy item each day. Items are posted only when their social posts are reviewed, always link to the item’s page on this site, and carry your disclosure. Bluesky and Mastodon are posted to directly; for Facebook, Instagram, LinkedIn, Pinterest or X, use a webhook with Zapier, Make or n8n.', 'rb-site-kit' ) . '</p>';
+				echo '<p>' . esc_html__( 'Share new posts when you publish them, and one post or PickShelf item each day. Items are posted only when their social posts are reviewed, always link to the item’s page on this site, and carry your disclosure. Bluesky and Mastodon are posted to directly; for Facebook, Instagram, LinkedIn, Pinterest or X, use a webhook with Zapier, Make or n8n.', 'rb-site-kit' ) . '</p>';
 			}
 		);
 		$f->checkbox( 'social_enabled', __( 'Post automatically', 'rb-site-kit' ), __( 'Turn on automatic posting', 'rb-site-kit' ), esc_html__( 'Off until you tick this, so you can set up and check the networks first.', 'rb-site-kit' ) );
@@ -39,11 +39,11 @@ final class SocialTab {
 		$f->checkbox( 'social_daily', __( 'Daily post', 'rb-site-kit' ), __( 'Share one post or item each day', 'rb-site-kit' ) );
 		$f->time( 'social_time', __( 'Daily post at', 'rb-site-kit' ), esc_html( sprintf( /* translators: %s: timezone. */ __( 'In the site’s timezone (%s). It goes out with the first visit after this time.', 'rb-site-kit' ), wp_timezone_string() ) ) );
 		self::postTypeBoxes( $f );
-		if ( post_type_exists( 'wtb_item' ) ) {
-			$f->checkbox( 'social_items', __( 'Where to Buy items', 'rb-site-kit' ), __( 'Include items whose social posts are reviewed', 'rb-site-kit' ) );
+		if ( post_type_exists( 'pickshelf_item' ) || post_type_exists( 'wtb_item' ) ) {
+			$f->checkbox( 'social_items', __( 'PickShelf items', 'rb-site-kit' ), __( 'Include items whose social posts are reviewed', 'rb-site-kit' ) );
 		}
 		$f->number( 'social_avoid_days', __( 'Don’t repeat for', 'rb-site-kit' ), min: 1, max: 365, after: __( 'days', 'rb-site-kit' ) );
-		$f->text( 'social_disclosure', __( 'Item disclosure', 'rb-site-kit' ), esc_html__( 'Added to every post about a Where to Buy item. Keep it short and clear, for example “#ad: I may earn a commission from this link.”', 'rb-site-kit' ), class: 'large-text' );
+		$f->text( 'social_disclosure', __( 'Item disclosure', 'rb-site-kit' ), esc_html__( 'Added to every post about a PickShelf item. Keep it short and clear, for example “#ad: I may earn a commission from this link.”', 'rb-site-kit' ), class: 'large-text' );
 
 		$f->heading( 'Bluesky', esc_html__( 'Make an app password in Bluesky under Settings → Privacy and security → App passwords. It can post, but can’t change your account.', 'rb-site-kit' ) );
 		$f->text( 'bluesky_handle', __( 'Handle', 'rb-site-kit' ), placeholder: 'you.bsky.social', guard: true );
@@ -96,7 +96,7 @@ final class SocialTab {
 			static function () use ( $store, $selected ): void {
 				echo '<input type="hidden" name="' . esc_attr( $store->field( 'social_post_types' ) ) . '[]" value="" />';
 				foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $type ) {
-					if ( in_array( $type->name, array( 'attachment', 'wtb_item', 'page' ), true ) ) {
+					if ( in_array( $type->name, array( 'attachment', 'pickshelf_item', 'wtb_item', 'page' ), true ) ) {
 						continue;
 					}
 					printf(
@@ -141,7 +141,7 @@ final class SocialTab {
 			'<p><strong><a href="%1$s">%2$s</a></strong> (%3$s%4$s)</p>',
 			esc_url( (string) get_edit_post_link( $message->id ) ),
 			esc_html( $message->title ),
-			'item' === $message->kind ? esc_html__( 'Where to Buy item', 'rb-site-kit' ) : esc_html__( 'post', 'rb-site-kit' ),
+			'item' === $message->kind ? esc_html__( 'PickShelf item', 'rb-site-kit' ) : esc_html__( 'post', 'rb-site-kit' ),
 			$last ? esc_html( ', ' . sprintf( /* translators: %s: date. */ __( 'last shared %s', 'rb-site-kit' ), wp_date( (string) get_option( 'date_format' ), $last ) ) ) : esc_html( ', ' . __( 'never shared', 'rb-site-kit' ) )
 		);
 		$versions = array(
