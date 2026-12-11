@@ -1,7 +1,7 @@
 <?php
 /**
  * Automatic social posts: when a post or item is published, and once a day from a rotation of
- * older posts and reviewed Where to Buy items. Sends to Bluesky and Mastodon directly, and to a
+ * older posts and reviewed PickShelf items. Sends to Bluesky and Mastodon directly, and to a
  * webhook (Zapier, Make, n8n) for the other networks.
  *
  * Nothing is posted until "Post automatically" is ticked in Settings → Site Kit → Social posting.
@@ -75,7 +75,7 @@ final class Poster {
 		}
 		$types = self::postTypes();
 		if ( Settings::get( 'social_items' ) ) {
-			$types[] = 'wtb_item';
+			$types = array_merge( $types, Message::ITEM_TYPES );
 		}
 		if ( ! in_array( $post->post_type, $types, true ) || '' !== $post->post_password ) {
 			return;
@@ -133,8 +133,9 @@ final class Poster {
 				)
 			);
 		}
-		if ( Settings::get( 'social_items' ) && class_exists( '\\WhereToBuy\\Social' ) ) {
-			$candidates = array_merge( $candidates, \WhereToBuy\Social::readyItems() );
+		$social = Message::itemSocial();
+		if ( Settings::get( 'social_items' ) && null !== $social ) {
+			$candidates = array_merge( $candidates, $social::readyItems() );
 		}
 		$candidates = array_values( array_unique( array_map( 'intval', $candidates ) ) );
 		$last       = array();

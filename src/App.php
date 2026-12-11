@@ -24,6 +24,7 @@ final class App {
 		Blocks::init();
 		Social\Poster::init();
 		add_action( 'init', array( self::class, 'registerStyles' ) );
+		add_action( 'wp_loaded', array( Settings::class, 'renameItemType' ) );
 		if ( is_admin() ) {
 			// The page's labels are translated, so build it at init, not at plugins_loaded.
 			add_action( 'init', static fn () => Admin\SettingsPage::init( $plugin ), 1 );

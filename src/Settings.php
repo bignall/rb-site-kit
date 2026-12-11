@@ -30,6 +30,28 @@ final class Settings {
 		return self::$store;
 	}
 
+	/**
+	 * Where to Buy became PickShelf, and its wtb_item post type became pickshelf_item. Once
+	 * PickShelf is running, saved choices that named the old type name the new one.
+	 */
+	public static function renameItemType(): void {
+		$saved = get_option( self::OPTION );
+		if ( ! is_array( $saved ) || ! post_type_exists( 'pickshelf_item' ) ) {
+			return;
+		}
+		$changes = array();
+		foreach ( array( 'share_post_types', 'social_post_types' ) as $key ) {
+			$types = $saved[ $key ] ?? null;
+			if ( is_array( $types ) && in_array( 'wtb_item', $types, true ) ) {
+				$types[ array_search( 'wtb_item', $types, true ) ] = 'pickshelf_item';
+				$changes[ $key ]                                    = array_values( array_unique( $types ) );
+			}
+		}
+		if ( $changes ) {
+			self::store()->update( $changes );
+		}
+	}
+
 	public static function get( string $key ): mixed {
 		return self::store()->get( $key );
 	}
@@ -42,7 +64,7 @@ final class Settings {
 	public static function defaults(): array {
 		return array(
 			// Sharing.
-			'share_post_types'        => array( 'post', 'wtb_item' ),
+			'share_post_types'        => array( 'post', 'pickshelf_item', 'wtb_item' ),
 			'share_position'          => 'after',
 			'share_label'             => 'Share this',
 			'share_networks'          => array( 'facebook', 'x', 'bluesky', 'threads', 'linkedin', 'pinterest', 'email' ),
