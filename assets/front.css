@@ -29,6 +29,8 @@
 	background: color-mix(in oklch, var(--rbsk-bg) 45%, transparent);
 }
 .rbsk-support--compact {
+	max-inline-size: none;
+	margin-inline: 0;
 	padding: 0;
 	border: 0;
 	background: none;
