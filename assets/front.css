@@ -17,13 +17,13 @@
 	--wpf-share-tip-bg: var(--rbsk-accent);
 }
 
-/* Support box. */
+/* Support box: noticeable but quiet. Its background is a paler (see-through) version of --rbsk-bg. */
 .rbsk-support {
-	margin-block: var(--space-l, 2rem);
-	padding: var(--space-m, 1.5rem);
+	margin-block: var(--space-m, 1.5rem);
+	padding: var(--space-s, 1rem) var(--space-m, 1.25rem);
 	border: 1px solid var(--rbsk-border);
 	border-radius: var(--rbsk-radius);
-	background: var(--rbsk-bg);
+	background: color-mix(in oklch, var(--rbsk-bg) 45%, transparent);
 }
 .rbsk-support--compact {
 	padding: 0;
@@ -31,12 +31,14 @@
 	background: none;
 }
 .rbsk-support .rbsk-support__heading {
-	margin: 0 0 0.4em;
+	margin: 0 0 0.25em;
 	font-size: var(--h4, 1.35rem);
 }
 .rbsk-support .rbsk-support__text {
-	margin: 0 0 1em;
+	margin: 0 0 0.75em;
 	max-inline-size: 60ch;
+	font-size: var(--text-s, 0.875rem);
+	line-height: 1.45;
 }
 .rbsk-support .rbsk-support__links {
 	display: grid;
@@ -102,11 +104,12 @@
 	cursor: default;
 }
 .rbsk-support .rbsk-support__more {
-	margin: 1em 0 0;
+	margin: 0.6em 0 0;
+	font-size: var(--text-s, 0.875rem);
 	font-weight: 600;
 }
 .rbsk-support .rbsk-support__note {
-	margin: 0.75em 0 0;
+	margin: 0.4em 0 0;
 	font-size: var(--text-s, 0.875rem);
 	opacity: 0.8;
 }
