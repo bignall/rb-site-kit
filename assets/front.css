@@ -65,11 +65,9 @@
 	inline-size: 100%;
 	min-block-size: 2.75rem;
 	padding: 0.6em 0.9em;
-	/* A slightly softer accent, so the buttons stand out without shouting; white text stays readable. */
-	--rbsk-button-bg: color-mix(in oklch, var(--rbsk-accent) 90%, white);
-	border: 2px solid var(--rbsk-button-bg);
+	border: 2px solid var(--rbsk-accent);
 	border-radius: var(--rbsk-radius);
-	background: var(--rbsk-button-bg);
+	background: var(--rbsk-accent);
 	color: #fff;
 	font-size: var(--text-s, 0.95rem);
 	font-weight: 600;
@@ -78,7 +76,6 @@
 }
 .rbsk-support a.rbsk-support__link:hover,
 .rbsk-support a.rbsk-support__link:focus-visible {
-	border-color: var(--rbsk-accent);
 	background: transparent;
 	color: var(--rbsk-accent);
 }
