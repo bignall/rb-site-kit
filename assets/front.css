@@ -19,7 +19,10 @@
 
 /* Support box: noticeable but quiet. Its background is a paler (see-through) version of --rbsk-bg. */
 .rbsk-support {
+	/* Only as wide as the text plus padding, centred. */
+	max-inline-size: 40rem;
 	margin-block: var(--space-m, 1.5rem);
+	margin-inline: auto;
 	padding: var(--space-s, 1rem) var(--space-m, 1.25rem);
 	border: 1px solid var(--rbsk-border);
 	border-radius: var(--rbsk-radius);

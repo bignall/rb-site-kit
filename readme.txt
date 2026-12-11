@@ -29,7 +29,7 @@ Automatic social posts are off until you turn them on. Then, for each post share
 == Changelog ==
 
 = 0.2.8 =
-* Support box: quieter but still noticeable. A paler background, smaller description and "More ways to support" text, and tighter spacing.
+* Support box: quieter but still noticeable. A paler background, smaller description and "More ways to support" text, and tighter spacing. On wide screens the box is only as wide as its text and sits in the middle.
 
 = 0.2.7 =
 * Works with PickShelf (formerly Where to Buy): its items can be shared and posted to social networks as before. Sites that chose to share Where to Buy items keep sharing them once PickShelf is installed.
