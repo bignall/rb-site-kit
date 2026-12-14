@@ -1,7 +1,7 @@
 <?php
 /**
  * Automatic social posts: when a post or item is published, and once a day from a rotation of
- * older posts and reviewed PickShelf items. Sends to Bluesky and Mastodon directly, and to a
+ * older posts and reviewed Recommendation Shelf items. Sends to Bluesky and Mastodon directly, and to a
  * webhook (Zapier, Make, n8n) for the other networks.
  *
  * Nothing is posted until "Post automatically" is ticked in Settings → Site Kit → Social posting.

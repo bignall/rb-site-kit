@@ -1,9 +1,9 @@
 <?php
 /**
- * What gets posted about a blog post or a PickShelf item, and the text for each network,
+ * What gets posted about a blog post or a Recommendation Shelf item, and the text for each network,
  * fitted to its length limit.
  *
- * Items use their reviewed social posts from PickShelf and always carry the affiliate
+ * Items use their reviewed social posts from Recommendation Shelf and always carry the affiliate
  * disclosure. Blog posts use their title and excerpt. Every message links to the page on this
  * site, never straight to a store.
  *
@@ -86,16 +86,16 @@ final class Message {
 		return $filtered instanceof self ? $filtered : $message;
 	}
 
-	/** Item post types: PickShelf's, and Where to Buy's from before it was renamed. */
-	public const ITEM_TYPES = array( 'pickshelf_item', 'wtb_item' );
+	/** Item post types: Recommendation Shelf's, and Where to Buy's from before it was renamed. */
+	public const ITEM_TYPES = array( 'bignall_rs_item', 'wtb_item' );
 
 	/**
-	 * The class that knows an item's social posts: PickShelf's, or Where to Buy's before 0.15.0.
+	 * The class that knows an item's social posts: Recommendation Shelf's, or Where to Buy's before 0.15.0.
 	 *
 	 * @return class-string|null
 	 */
 	public static function itemSocial(): ?string {
-		foreach ( array( '\\PickShelf\\Social', '\\WhereToBuy\\Social' ) as $class ) {
+		foreach ( array( '\\BignallRS\\Social', '\\WhereToBuy\\Social' ) as $class ) {
 			if ( class_exists( $class ) ) {
 				return $class;
 			}
@@ -104,7 +104,7 @@ final class Message {
 	}
 
 	/**
-	 * Whether a post is a PickShelf item (and PickShelf can tell us its social posts).
+	 * Whether a post is a Recommendation Shelf item (and Recommendation Shelf can tell us its social posts).
 	 *
 	 * @param \WP_Post $post Post.
 	 */
