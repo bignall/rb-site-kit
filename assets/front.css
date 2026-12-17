@@ -1,20 +1,23 @@
 /*
  * RB Site Kit. Uses Automatic.css variables when the theme has them.
- * Restyle with --rbsk-accent, --rbsk-bg, --rbsk-border and --rbsk-radius on :root.
+ * Restyle with --rbsk-accent, --rbsk-bg, --rbsk-border and --rbsk-radius: on :root for the
+ * whole site, or on one box (.rbsk-support, .rbsk-share or .rbsk-legal).
+ * The boxes read them through their own --_rbsk-* copies, which hold the defaults, so your
+ * values win whatever order the stylesheets load in.
  */
 .rbsk-support,
 .rbsk-legal,
 .rbsk-share {
-	--rbsk-accent: var(--primary, #1e1e1e);
-	--rbsk-bg: var(--base-ultra-light, #f6f7f7);
-	--rbsk-border: color-mix(in srgb, currentColor 18%, transparent);
-	--rbsk-radius: var(--radius-m, 12px);
+	--_rbsk-accent: var(--rbsk-accent, var(--primary, #1e1e1e));
+	--_rbsk-bg: var(--rbsk-bg, var(--base-ultra-light, #f6f7f7));
+	--_rbsk-border: var(--rbsk-border, color-mix(in srgb, currentColor 18%, transparent));
+	--_rbsk-radius: var(--rbsk-radius, var(--radius-m, 12px));
 }
 
 /* Share links: follow the site's main colour. */
 .rbsk-share {
-	--wpf-share-accent: var(--rbsk-accent);
-	--wpf-share-tip-bg: var(--rbsk-accent);
+	--wpf-share-accent: var(--_rbsk-accent);
+	--wpf-share-tip-bg: var(--_rbsk-accent);
 }
 
 /* Support box: noticeable but quiet. Its background is a paler (see-through) version of --rbsk-bg. */
@@ -24,9 +27,9 @@
 	margin-block: var(--space-m, 1.5rem);
 	margin-inline: auto;
 	padding: var(--space-s, 1rem) var(--space-m, 1.25rem);
-	border: 1px solid var(--rbsk-border);
-	border-radius: var(--rbsk-radius);
-	background: color-mix(in oklch, var(--rbsk-bg) 45%, transparent);
+	border: 1px solid var(--_rbsk-border);
+	border-radius: var(--_rbsk-radius);
+	background: color-mix(in oklch, var(--_rbsk-bg) 45%, transparent);
 }
 .rbsk-support--compact {
 	max-inline-size: none;
@@ -65,9 +68,9 @@
 	inline-size: 100%;
 	min-block-size: 2.75rem;
 	padding: 0.6em 0.9em;
-	border: 2px solid var(--rbsk-accent);
-	border-radius: var(--rbsk-radius);
-	background: var(--rbsk-accent);
+	border: 2px solid var(--_rbsk-accent);
+	border-radius: var(--_rbsk-radius);
+	background: var(--_rbsk-accent);
 	color: #fff;
 	font-size: var(--text-s, 0.95rem);
 	font-weight: 600;
@@ -77,10 +80,10 @@
 .rbsk-support a.rbsk-support__link:hover,
 .rbsk-support a.rbsk-support__link:focus-visible {
 	background: transparent;
-	color: var(--rbsk-accent);
+	color: var(--_rbsk-accent);
 }
 .rbsk-support a.rbsk-support__link:focus-visible {
-	outline: 2px solid var(--rbsk-accent);
+	outline: 2px solid var(--_rbsk-accent);
 	outline-offset: 3px;
 }
 .rbsk-support .rbsk-support__link--icon {

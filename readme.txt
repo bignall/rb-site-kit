@@ -4,7 +4,7 @@ Tags: share buttons, social sharing, support, privacy policy, footer links
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.2.8
+Stable tag: 0.2.9
 License: GPLv2 or later
 
 Share links, automatic social posts, a "Support my work" box, and draft legal pages with footer links.
@@ -27,6 +27,10 @@ Settings → Site Kit.
 Automatic social posts are off until you turn them on. Then, for each post shared, RB Site Kit sends the post's title, excerpt or social text, hashtags, link and featured image to the networks you set up: Bluesky (https://bsky.social or your own server; terms https://bsky.social/about/support/tos, privacy https://bsky.social/about/support/privacy-policy), your Mastodon server, and your webhook address. Nothing else is sent anywhere.
 
 == Changelog ==
+
+= 0.2.9 =
+* Colours: --rbsk-accent, --rbsk-bg, --rbsk-border and --rbsk-radius set on :root now restyle the support box, share links and legal box, as the stylesheet says. Before, the plugin's own defaults on each box won, so only a rule on the box itself worked. Rules on the box still work.
+* Recommendation Shelf: uses its current names (items are bignall_rs_item, social posts come from BignallRS\Social) instead of the PickShelf ones. Tested up to WordPress 7.2.
 
 = 0.2.8 =
 * Support box: quieter but still noticeable. A paler background, smaller description and "More ways to support" text, and tighter spacing. On wide screens the box is only as wide as its text and sits in the middle.
